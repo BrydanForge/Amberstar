@@ -1,0 +1,202 @@
+# Names which are not in the original source (reconstructed) and corrections of found names.
+# Address (German version)	Name (a leading - removes a wrong name)	File	Comment
+# ---- corrections
+02754	-Set_spell_area
+02724	Set_spell_area	MAIN/MAP/MAP.ASM
+# ---- music (not part of the original source)
+00f12	Play_song	MAIN/TEST.ASM	Plays the song in d0 (1-19, 0 stops the music, 20 and more are ignored). The current song is in Current_song.
+02754	Set_map_music	MAIN/MAP/MAP.ASM	Plays the song of the map: on the world map (maps 1-64) the song of the travel mode, otherwise the song of the map data (byte 6).
+1a88e	Coso_player	MAIN/COMBAT.ASM	Jump table of the COSO music player by Jochen Hippel: +0 start song d0 of the module a0 (0 stops), +4 sound effect d0 (not used), +8 play (timer interrupt), +12 set the volume reduction, +16 mute.
+# ---- original names which the matching did not find (the shipped program differs)
+10b20	VblQ_handler	MAIN/MODCON.ASM	Calls the vertical blank routines of the module stack (the check of DangerZone was removed).
+1cb2e	Init_computer	NUCLEUS/INTROUTS.ASM	The shipped program also sets the vector of timer D for the music (My_timer_D).
+1cbc8	Dummy	NUCLEUS/INTROUTS.ASM
+1cbca	My_mkb	NUCLEUS/INTROUTS.ASM
+1cbd4	My_timer_C	NUCLEUS/INTROUTS.ASM
+1cbd8	Old_timer_C	NUCLEUS/INTROUTS.ASM
+1cc0e	My_vbi	NUCLEUS/INTROUTS.ASM
+1cefa	My_mouse	NUCLEUS/KBDROUTS.ASM
+# ---- music player (COSO by Jochen Hippel, not part of the original source)
+1a8ba	Coso_start_song	MAIN/COMBAT.ASM	Starts the song d0 of the module a0 (0 stops the music), all registers are restored.
+1a8c8	Coso_sound_effect	MAIN/COMBAT.ASM	Starts the sound effect d0 (4 bytes per effect), all registers are restored. Amberstar does not call it.
+1a896	Coso_interrupt	MAIN/COMBAT.ASM	Called by the timer interrupt (My_timer_D, 50 times per second).
+1a8f0	Coso_init_song	MAIN/COMBAT.ASM	Song d0 (6 bytes per song: first and last position, speed) or stop.
+1a920	Coso_init_module	MAIN/COMBAT.ASM	Pointers to the parts of the module a0 (offsets at 4-$1c). "MMME" at $20 marks the newer format.
+1a99c	Coso_init_samples	MAIN/COMBAT.ASM	Converts the samples of a "MARCHI" module once (d0 = mode) and sets the sample interrupt.
+1aa9a	Coso_saved_MFP	MAIN/COMBAT.ASM	The vector $110 and the MFP registers before the samples were set up.
+1aaa6	Coso_sample_interrupt	MAIN/COMBAT.ASM	move.b (a6)+,$ffff8832.w / rte (written as data).
+1aaac	Coso_play	MAIN/COMBAT.ASM	One step of the music: the 3 channels and the sound effect, then the YM2149 registers are written.
+1ac3a	Coso_channel_sequence	MAIN/COMBAT.ASM	Next note of a channel when its duration is over.
+1ad8a	Coso_init_positions	MAIN/COMBAT.ASM	Initialises the channels for the positions d0 to d1 (12 bytes per position).
+1ae96	Coso_start_effect	MAIN/COMBAT.ASM	The sound effect is played on the effect channel.
+1af2e	Coso_channel_frame	MAIN/COMBAT.ASM	Period (d0) and volume (d1) of a channel for this step.
+1b3c6	Coso_select_register	MAIN/COMBAT.ASM	Selects the YM2149 register 10 (15 in sample mode 2).
+1b3ee	Coso_YM_registers	MAIN/COMBAT.ASM	The YM2149 registers 0-10 as pairs of register and value, written with movem to the mirrors of $ffff8800.
+1b41a	Coso_effect_registers	MAIN/COMBAT.ASM	Offsets of the registers in Coso_YM_registers of the channel which plays the sound effect.
+1b42c	Coso_volume_reduction	MAIN/COMBAT.ASM	Is subtracted from the volume of each channel (Coso_player+12).
+1b436	Coso_speed_counter	MAIN/COMBAT.ASM	Steps until the next notes, followed by the speed of the song.
+1b43c	Coso_channel_A	MAIN/COMBAT.ASM	State of a channel (52 bytes).
+1b470	Coso_channel_B	MAIN/COMBAT.ASM
+1b4a4	Coso_channel_C	MAIN/COMBAT.ASM
+1b4d8	Coso_effect_channel	MAIN/COMBAT.ASM
+1b52e	Coso_module	MAIN/COMBAT.ASM	The module which is played.
+1b536	Coso_mute	MAIN/COMBAT.ASM	If set, the YM2149 registers are not written (Coso_player+16).
+1b538	Coso_sample_mode	MAIN/COMBAT.ASM	$ff: no samples, otherwise the mode d0 of Coso_init_samples.
+1b53a	Coso_period_table	MAIN/COMBAT.ASM	YM2149 periods of the notes.
+1cbde	My_timer_D	NUCLEUS/INTROUTS.ASM	Timer D interrupt of the music (set by Play_song to 50 Hz): calls Coso_interrupt.
+# ---- party death (Docs/Combat.md)
+006fe	Check_party_alive	MAIN/TEST.ASM	If no member can be the active member, a battle ends or the party is dead (Shandra's rescue or game over).
+009a8	Resurrection_sequence	MAIN/TEST.ASM	Shandra rescues the party once: song 19, next day 7:20, map 70 at 16,13, conditions cleared, hit points filled.
+00ba4	Game_over_sequence	MAIN/TEST.ASM	Song 19, the message of the dead party, then the game restarts.
+# ---- items in battles (Docs/Combat.md)
+11ed4	Use_item_in_combat	MAIN/INVENT.ASM	The spell of an item must work in battles. The inventory is closed and the spell becomes the action of the owner.
+12042	Remove_used_magic_item	MAIN/INVENT.ASM	Removes a charge of a magic item or the item itself.
+1212a	Show_item_sparkle	MAIN/INVENT.ASM	The item sparkles in its slot (8 frames of 3 vertical blanks).
+# ---- combat (Docs/Combat.md of Amberstar.net, COMBAT.ASM is only a stub in the original source)
+1605c	Show_damage	MAIN/COMBAT.ASM	Shows the damage of a participant in its tactical cell (monsters for 100 VBL, party members for 70 VBL).
+162ac	Get_move_targets	MAIN/COMBAT.ASM	The free neighbour cells in the party rows which no other member wants to move to.
+1634c	Get_melee_targets	MAIN/COMBAT.ASM	Melee attacks only from the front row against the cell in front or diagonal in front. Ranged weapons reach every monster.
+163e2	Blink_markers	MAIN/COMBAT.ASM	The markers on the tactical battle field blink.
+16492	Draw_grid_frame	MAIN/COMBAT.ASM	A frame on the grid lines around a cell.
+16578	Draw_cell_frame	MAIN/COMBAT.ASM	A frame inside of a cell.
+1654e	Cross_lines	MAIN/COMBAT.ASM	The lines of the cross (y offset, x offset, width).
+1656c	Draw_cell_cross	MAIN/COMBAT.ASM	A cross inside of a cell.
+165c2	Draw_damage_digits	MAIN/COMBAT.ASM	3 digits (leading zeros) of a 4x5 font at the top left of the lower half of the tactical cell.
+16678	Idle_animations	MAIN/COMBAT.ASM	While the actions are chosen, random participants show their frames (not stunned or sleeping ones).
+166da	Attack_animation_step	MAIN/COMBAT.ASM	Next frame of the attack animation of a monster.
+16766	Start_attack_animation	MAIN/COMBAT.ASM	A monster which attacks or casts a spell shows the frames 1 to count-1 and back to 0.
+167aa	Wait_for_animation	MAIN/COMBAT.ASM	The next action waits until the animation is finished.
+16a66	Prepare_party_actions	MAIN/COMBAT.ASM	Resets the actions for the next round and chooses the actions of members which can't act on their own.
+16b14	Panic_action	MAIN/COMBAT.ASM	Panicking members flee from the back row or move back.
+16b9a	Mad_action	MAIN/COMBAT.ASM	Mad members attack, flee or move randomly.
+16f38	Monster_actions	MAIN/COMBAT.ASM	Chooses the actions of the monsters (before the party actions are added).
+16fe0	Choose_monster_action	MAIN/COMBAT.ASM	Morale, retreat, advance, spells and attacks of a monster.
+1706e	Monster_retreat	MAIN/COMBAT.ASM	Monsters flee from the back row and move back otherwise.
+170aa	Monster_move_to_row	MAIN/COMBAT.ASM	The monster moves to a row: to the same column or one beside it.
+170fa	Monster_attack	MAIN/COMBAT.ASM	Spells, ranged attacks or melee attacks of a monster.
+172f4	Execute_round	MAIN/COMBAT.ASM	Executes the actions of a round, the fastest participant first.
+1733c	Set_success_factor	MAIN/COMBAT.ASM	Diseases, irritation and blindness lower the chance to hit.
+17392	Remove_dead_participants	MAIN/COMBAT.ASM	Dead monsters and dead or petrified party members leave the battle field.
+17432	Check_party_left	MAIN/COMBAT.ASM	The battle ends if no party member is left on the battle field.
+174bc	End_of_round	MAIN/COMBAT.ASM	Moves are not kept. If the front row of the party is empty, the back row moves to the front.
+175c4	Random_party_target	MAIN/COMBAT.ASM	A random cell of a party member.
+1768a	Flee	MAIN/COMBAT.ASM	Dexterity and luck against a random value below 150.
+17734	Execute_attacks	MAIN/COMBAT.ASM	Executes the attacks of a participant (attacks per round, doubled by haste).
+177e0	Attack_once	MAIN/COMBAT.ASM	One attack: hit, parry, damage and the ammunition of ranged weapons.
+17b44	Execute_spell_action	MAIN/COMBAT.ASM	A spell of a participant or of an item.
+17ba4	Show_spell_result	MAIN/COMBAT.ASM	The name of the spell is shown first, the result after the effects of the spell.
+18280	Sort_action_list	MAIN/COMBAT.ASM	Stable bubble sort of the action list by the initiative (speed and its bonus).
+182c4	Combat_VBL	MAIN/COMBAT.ASM	Vertical blank handler of the battle (animations).
+183aa	Choose_particle_path	MAIN/COMBAT.ASM	A random path for the particles of the spell animations (per round).
+18454	Display_monsters	MAIN/COMBAT.ASM	The monsters are drawn from the back row to the front row, their size depends on the row.
+18502	Spell_animation_frame	MAIN/COMBAT.ASM	6 particles fly around the center of the monster.
+18730	Item_spell_action	MAIN/COMBAT.ASM	The spell of an item which was used in the inventory becomes the action of its owner.
+18936	Cast_combat_spell	MAIN/COMBAT.ASM	Executes a spell in a battle (table of the spell classes behind it).
+18b28	Use_spell_points	MAIN/COMBAT.ASM	Party spells use the spell points and probe the skill to use magic, spells of items always succeed.
+18dbc	Monster_resists	MAIN/COMBAT.ASM	Monsters resist with their anti-magic, some are immune to the condition spells.
+19162	Damage_spell	MAIN/COMBAT.ASM	Damage spells, dissolve and magic arrows on monsters.
+19212	Monster_damage_spell	MAIN/COMBAT.ASM	Black magic damage spells of monsters on the party.
+19360	Monster_condition_spell	MAIN/COMBAT.ASM	Condition spells of monsters on a random party member.
+193f4	Monster_sleep_spell	MAIN/COMBAT.ASM	Sleep on the whole party.
+19650	Start_spell_animation	MAIN/COMBAT.ASM	Starts the particle animation of a spell (96 VBL).
+19662	End_of_combat	MAIN/COMBAT.ASM	Clears irritation, sleep, panic and the fled flag, removes the group from the map, loot and experience.
+# ---- data of the music and the combat
+5bee2	Current_song	MAIN/TEST.ASM	The song which is played (see Play_song).
+316dc	Song_table	MAIN/TEST.ASM	Pointers to the music modules of the songs 1-19 (several songs use the same module).
+313c4	Spell_damage_table	MAIN/COMBAT.ASM	Black spells: 6 bytes per spell (minimum, maximum, animation) behind an unused entry with the immunity bits of the elements.
+# ---- routines and variables of the original found by hand in the shipped program (it is newer than the source),
+#      and new routines next to them
+0f822	Save_game	MAIN/EYE.ASM
+0f9a6	Exit_SaveGame	MAIN/EYE.ASM
+0f9b8	Do_SaveGame	MAIN/EYE.ASM	The check of the active member was removed, it falls through into Really_save_game.
+0f9c6	Really_save_game	MAIN/EYE.ASM	Also saves the automap, writes a header, scrambles the data and saves it to PARTYDAT.SAV.
+0fb38	Portrait_selected	MAIN/EYE.ASM	The active member can't be deselected (message 25).
+0fcc2	Load_game	MAIN/EYE.ASM
+0fcf2	Really_load_game	MAIN/EYE.ASM	Rewritten: the game restarts through Restart_game.
+0fd04	Camp	MAIN/EYE.ASM
+0fe0e	Exit_camp	MAIN/EYE.ASM
+0fe5c	Learn_spell	MAIN/EYE.ASM
+10068	Rest	MAIN/EYE.ASM
+10298	Inn	MAIN/EYE.ASM
+0f7a8	Exit_options	MAIN/EYE.ASM
+0f7d4	Quit_game	MAIN/EYE.ASM
+0f616	Save_automap	MAIN/EYE.ASM	Saves the current automap with Save_subfile (also called by Exit_automap). (Not in the original source.)
+00e04	Restart_game	MAIN/TEST.ASM	Clears the party and the state of the game, resets the stacks and starts the game again. (Not in the original source.)
+00d26	Death_load_game	MAIN/TEST.ASM	Load game requester of the game over menu. (Not in the original source.)
+5c380	Member_2_nr	MAIN/TEST.ASM
+5bef2	Damage_timers	MAIN/TEST.ASM
+5b514	Partydata_length	MAIN/EYE.ASM
+321f4	Partydata_filename	MAIN/EYE.ASM
+13774	Cast_spell	MAIN/MAGIC.ASM
+13c14	Resurrect	MAIN/MAGIC.ASM
+13c98	Change_ashes	MAIN/MAGIC.ASM
+13d22	Change_dust	MAIN/MAGIC.ASM
+13d9c	Heal_poisoned	MAIN/MAGIC.ASM
+13afc	Heal_1	MAIN/MAGIC.ASM
+13b0e	Heal_2	MAIN/MAGIC.ASM
+13b20	Heal_3	MAIN/MAGIC.ASM
+13b32	Heal_4	MAIN/MAGIC.ASM
+13b44	Heal_5	MAIN/MAGIC.ASM
+13bd2	Heal_all	MAIN/MAGIC.ASM
+13da4	Heal_lamed	MAIN/MAGIC.ASM
+13dac	Heal_diseased	MAIN/MAGIC.ASM
+13db4	Heal_aged	MAIN/MAGIC.ASM
+13dbc	Heal_stoned	MAIN/MAGIC.ASM
+13dc4	Heal_blind	MAIN/MAGIC.ASM
+13dcc	Heal_mad	MAIN/MAGIC.ASM
+14434	Levitate	MAIN/MAGIC.ASM
+144de	MTeleport	MAIN/MAGIC.ASM	New code in the shipped program (only a label in the original).
+145e6	Look_through	MAIN/MAGIC.ASM	A real spell in the shipped program (only an rts in the original).
+14610	Map_view	MAIN/MAGIC.ASM
+14d9c	Weapon_gunk	MAIN/MAGIC.ASM
+138bc	SpellClass_ptrs	MAIN/MAGIC.ASM	Pointers to the spell tables of the classes (the black class is 0).
+0809a	Pick_lock_DOOR	MAIN/EVENTS.ASM
+08084	Door_Exit	MAIN/EVENTS.ASM
+0813c	Use_item_DOOR	MAIN/EVENTS.ASM
+08aba	Chest_exit	MAIN/EVENTS.ASM
+0935a	Teleporter	MAIN/EVENTS.ASM	To another map: the map is changed inline instead of calling Map_exit.
+093f2	Wind_gate	MAIN/EVENTS.ASM
+01f98	Restore_coords	MAIN/EVENTS.ASM	A macro in the original source, a subroutine in the shipped program.
+10f4e	Inv2_Exit	MAIN/INVENT.ASM
+10f3c	Inv21_Exit	MAIN/INVENT.ASM
+10b58	Inv1_Exit	MAIN/INVENT.ASM
+12928	Double_Pop	MAIN/INVENT.ASM
+12930	Window_DisExit	MAIN/INVENT.ASM
+30980	Inv2_CIL	MAIN/INVENT.ASM
+5b288	Window_handle	MAIN/INVENT.ASM
+118a6	Drop_item	MAIN/INVENT.ASM
+11d6e	Use_item	MAIN/INVENT.ASM
+121c0	Pool_gold_INV2	MAIN/INVENT.ASM
+12204	View_item	MAIN/INVENT.ASM
+12942	Transfer_item	MAIN/INVENT.ASM
+12956	TransferItem_DisInit	MAIN/INVENT.ASM
+12c40	Transfer_gold	MAIN/INVENT.ASM
+12e7a	Transfer_food	MAIN/INVENT.ASM
+122b2	ItemViewW1_DisInit	MAIN/INVENT.ASM
+06752	AutoIcon_switch	LAYOUT/LAYOUT.ASM
+06764	DoAutoIcon	LAYOUT/LAYOUT.ASM
+067f8	ExitAutoIcon	LAYOUT/LAYOUT.ASM
+067fa	TimeAutoIcon	LAYOUT/LAYOUT.ASM
+5ad96	AutoIcon_timer	LAYOUT/LAYOUT.ASM
+5ad8a	AutoIcon_counters	LAYOUT/LAYOUT.ASM
+00162	Exit_program	MAIN/TEST.ASM
+1b63e	Init_file	NUCLEUS/AMBRFILE.ASM	Also checks the drive and masks an MFP interrupt.
+1b962	Exist_file	NUCLEUS/AMBRFILE.ASM
+1bde4	Decompress	NUCLEUS/AMBRFILE.ASM
+1b6e6	Check_disk	NUCLEUS/AMBRFILE.ASM	Checks the drive / disk change (new in the shipped program).
+1ce70	Read_key	NUCLEUS/KBDROUTS.ASM
+1d192	Init_memory	NUCLEUS/MEMORY.ASM	The ERROR is replaced by a diagnostic screen and a reset.
+1d4ee	Scan_memory	NUCLEUS/MEMORY.ASM
+1c9b0	Save_computer	NUCLEUS/INTROUTS.ASM	Also saves $404 and the vector and the registers of timer D (music).
+1c0ea	ON_Diag_screen	NUCLEUS/DIAGNOST.ASM
+1c160	OFF_Diag_screen	NUCLEUS/DIAGNOST.ASM
+1c1ac	DI_Cursor_home	NUCLEUS/DIAGNOST.ASM
+5496d	Amberfile_path	NUCLEUS/AMBRFILE.ASM
+6012a	DTA_ptr	NUCLEUS/AMBRFILE.ASM
+60a36	Start_of_free_memory	NUCLEUS/MEMORY.ASM
+5eed6	Basepage	MAIN/TEST.ASM
+5eeda	Old_usp	MAIN/TEST.ASM
+5eede	Old_ssp	MAIN/TEST.ASM
+608b0	Old_pal	NUCLEUS/INTROUTS.ASM
+608aa	Old_timer_D_vec	NUCLEUS/INTROUTS.ASM	The vector of timer D before the music was set up (new in the shipped program).
+6089a	Old_crit_vec	NUCLEUS/INTROUTS.ASM	The vector $404 (etv_critic) before the start (new in the shipped program).
